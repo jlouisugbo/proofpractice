@@ -1,0 +1,712 @@
+[
+  {
+    "topic": "Proof by Contrapositive",
+    "level": "Easy",
+    "question": "Prove: If $3n + 2$ is even for integer $n$, then $n$ is even.",
+    "hints": [
+      "Recall that the contrapositive of 'If $3n + 2$ is even then $n$ is even' is 'If $n$ is odd then $3n + 2$ is odd'.",
+      "Write $n = 2k + 1$ for some integer $k$ and substitute into $3n + 2$.",
+      "Show the result is of the form $2m + 1$, which is odd."
+    ],
+    "solution": {
+      "statements": [
+        "Assume $n$ is odd: $n = 2k + 1$ for some $k \\in \\mathbb{Z}$.",
+        "Compute $3n + 2 = 3(2k + 1) + 2 = 6k + 5$.",
+        "Rewrite $6k + 5 = 2(3k + 2) + 1$, which is odd.",
+        "By contrapositive, if $3n + 2$ is even then $n$ must be even."
+      ],
+      "reasons": [
+        "Definition of odd integer.",
+        "Algebraic expansion.",
+        "Definition of odd number.",
+        "Logical equivalence of contrapositive."
+      ]
+    }
+  },
+  {
+    "topic": "Proof by Contrapositive",
+    "level": "Medium",
+    "question": "Prove: If $n^2$ is divisible by 3 for integer $n$, then $n$ is divisible by 3.",
+    "hints": [
+      "The contrapositive is: If $n$ is not divisible by 3, then $n^2$ is not divisible by 3.",
+      "If $n$ is not divisible by 3, then $n = 3k + 1$ or $n = 3k + 2$ for some integer $k$.",
+      "Square both cases and show neither result is divisible by 3."
+    ],
+    "solution": {
+      "statements": [
+        "Assume $n$ is not divisible by 3. Then $n = 3k + 1$ or $n = 3k + 2$ for some $k \\in \\mathbb{Z}$.",
+        "Case 1: If $n = 3k + 1$, then $n^2 = (3k + 1)^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1$.",
+        "Case 2: If $n = 3k + 2$, then $n^2 = (3k + 2)^2 = 9k^2 + 12k + 4 = 3(3k^2 + 4k + 1) + 1$.",
+        "In both cases, $n^2$ has remainder 1 when divided by 3, so $n^2$ is not divisible by 3.",
+        "By contrapositive, if $n^2$ is divisible by 3, then $n$ is divisible by 3."
+      ],
+      "reasons": [
+        "Division algorithm: any integer not divisible by 3 has remainder 1 or 2.",
+        "Algebraic expansion and factoring.",
+        "Algebraic expansion and factoring.",
+        "Both cases show $n^2 \\equiv 1 \\pmod{3}$.",
+        "Contrapositive is logically equivalent."
+      ]
+    }
+  },
+  {
+    "topic": "Proof by Contrapositive",
+    "level": "Hard",
+    "question": "Prove: If $a$ and $b$ are integers and $ab$ is even, then $a$ is even or $b$ is even.",
+    "hints": [
+      "The contrapositive is: If $a$ is odd AND $b$ is odd, then $ab$ is odd.",
+      "Write $a = 2k + 1$ and $b = 2m + 1$ for some integers $k, m$.",
+      "Multiply and show the result is odd."
+    ],
+    "solution": {
+      "statements": [
+        "Assume $a$ is odd AND $b$ is odd.",
+        "Then $a = 2k + 1$ and $b = 2m + 1$ for some $k, m \\in \\mathbb{Z}$.",
+        "Compute $ab = (2k + 1)(2m + 1) = 4km + 2k + 2m + 1$.",
+        "Rewrite: $ab = 2(2km + k + m) + 1$, which is odd.",
+        "By contrapositive, if $ab$ is even, then $a$ is even or $b$ is even."
+      ],
+      "reasons": [
+        "Assumption for contrapositive.",
+        "Definition of odd integers.",
+        "Algebraic expansion.",
+        "Definition of odd number.",
+        "Contrapositive is logically equivalent."
+      ]
+    }
+  },
+  {
+    "topic": "Direct Proof",
+    "level": "Easy",
+    "question": "Prove: If $n$ is an even integer, then $n^2$ is even.",
+    "hints": [
+      "Start by assuming $n$ is even.",
+      "Use the definition: $n = 2k$ for some integer $k$.",
+      "Compute $n^2$ and factor out 2."
+    ],
+    "solution": {
+      "statements": [
+        "Assume $n$ is even.",
+        "Then $n = 2k$ for some $k \\in \\mathbb{Z}$.",
+        "Compute $n^2 = (2k)^2 = 4k^2 = 2(2k^2)$.",
+        "Since $2k^2 \\in \\mathbb{Z}$, we have $n^2 = 2m$ where $m = 2k^2$.",
+        "Therefore $n^2$ is even."
+      ],
+      "reasons": [
+        "Hypothesis.",
+        "Definition of even integer.",
+        "Algebraic expansion and factoring.",
+        "Closure of integers under multiplication.",
+        "Definition of even integer."
+      ]
+    }
+  },
+  {
+    "topic": "Direct Proof",
+    "level": "Medium",
+    "question": "Prove: The sum of two odd integers is even.",
+    "hints": [
+      "Let $a$ and $b$ be arbitrary odd integers.",
+      "Write $a = 2k + 1$ and $b = 2m + 1$ for some integers $k, m$.",
+      "Add them and factor out 2."
+    ],
+    "solution": {
+      "statements": [
+        "Let $a$ and $b$ be odd integers.",
+        "Then $a = 2k + 1$ and $b = 2m + 1$ for some $k, m \\in \\mathbb{Z}$.",
+        "Compute $a + b = (2k + 1) + (2m + 1) = 2k + 2m + 2$.",
+        "Factor: $a + b = 2(k + m + 1)$.",
+        "Since $k + m + 1 \\in \\mathbb{Z}$, we have $a + b$ is even."
+      ],
+      "reasons": [
+        "Let statement for arbitrary odd integers.",
+        "Definition of odd integer.",
+        "Addition.",
+        "Factoring.",
+        "Definition of even integer."
+      ]
+    }
+  },
+  {
+    "topic": "Direct Proof",
+    "level": "Hard",
+    "question": "Prove: If $n$ is an integer and $n^3$ is odd, then $n$ is odd.",
+    "hints": [
+      "Assume $n^3$ is odd and aim to show $n$ is odd directly.",
+      "Consider: could $n$ be even? What would that imply about $n^3$?",
+      "Actually use contrapositive here: if $n$ is even, show $n^3$ is even."
+    ],
+    "solution": {
+      "statements": [
+        "We prove by contrapositive: If $n$ is even, then $n^3$ is even.",
+        "Assume $n$ is even. Then $n = 2k$ for some $k \\in \\mathbb{Z}$.",
+        "Compute $n^3 = (2k)^3 = 8k^3 = 2(4k^3)$.",
+        "Since $4k^3 \\in \\mathbb{Z}$, we have $n^3$ is even.",
+        "By contrapositive, if $n^3$ is odd then $n$ is odd."
+      ],
+      "reasons": [
+        "Using contrapositive approach.",
+        "Definition of even integer.",
+        "Algebraic expansion.",
+        "Closure of integers under multiplication.",
+        "Contrapositive is logically equivalent."
+      ]
+    }
+  },
+  {
+    "topic": "Proof by Contradiction",
+    "level": "Easy",
+    "question": "Prove: There is no smallest positive rational number.",
+    "hints": [
+      "Assume for contradiction that there exists a smallest positive rational $r$.",
+      "Consider $r/2$. What can you say about it?",
+      "Show this contradicts the assumption that $r$ is smallest."
+    ],
+    "solution": {
+      "statements": [
+        "Assume for contradiction that there exists a smallest positive rational number $r$.",
+        "Consider $s = r/2$. Since $r > 0$, we have $s > 0$.",
+        "Also, $s = r/2 < r$.",
+        "Since $r$ is rational, $s = r/2$ is also rational (quotient of rationals).",
+        "This contradicts the assumption that $r$ is the smallest positive rational.",
+        "Therefore, no smallest positive rational number exists."
+      ],
+      "reasons": [
+        "Assumption for contradiction.",
+        "Division by positive number preserves positivity.",
+        "Arithmetic inequality.",
+        "Rational numbers are closed under division by nonzero rationals.",
+        "We found a smaller positive rational than $r$.",
+        "Conclusion by contradiction."
+      ]
+    }
+  },
+  {
+    "topic": "Proof by Contradiction",
+    "level": "Medium",
+    "question": "Prove: $\\sqrt{2}$ is irrational.",
+    "hints": [
+      "Assume for contradiction that $\\sqrt{2}$ is rational, so $\\sqrt{2} = a/b$ where $a, b \\in \\mathbb{Z}$, $b \\neq 0$, and $\\gcd(a,b) = 1$.",
+      "Square both sides: $2 = a^2/b^2$, so $a^2 = 2b^2$. What does this tell you about $a$?",
+      "If $a$ is even, write $a = 2k$ and substitute to show $b$ is also even, contradicting $\\gcd(a,b) = 1$."
+    ],
+    "solution": {
+      "statements": [
+        "Assume for contradiction that $\\sqrt{2}$ is rational.",
+        "Then $\\sqrt{2} = a/b$ where $a, b \\in \\mathbb{Z}$, $b \\neq 0$, $\\gcd(a,b) = 1$.",
+        "Square: $2 = a^2/b^2$, so $a^2 = 2b^2$. Thus $a^2$ is even, which implies $a$ is even.",
+        "Write $a = 2k$ for some $k \\in \\mathbb{Z}$. Then $a^2 = 4k^2 = 2b^2$, so $b^2 = 2k^2$.",
+        "Thus $b^2$ is even, which implies $b$ is even.",
+        "Both $a$ and $b$ are even, contradicting $\\gcd(a,b) = 1$.",
+        "Therefore $\\sqrt{2}$ is irrational."
+      ],
+      "reasons": [
+        "Assumption for contradiction.",
+        "Definition of rational number in lowest terms.",
+        "Algebra; if $a^2$ is even then $a$ is even.",
+        "Substitution and algebra.",
+        "If $b^2$ is even then $b$ is even.",
+        "Both divisible by 2 contradicts coprimality.",
+        "Conclusion by contradiction."
+      ]
+    }
+  },
+  {
+    "topic": "Proof by Contradiction",
+    "level": "Hard",
+    "question": "Prove: There are infinitely many prime numbers.",
+    "hints": [
+      "Assume for contradiction that there are finitely many primes: $p_1, p_2, \\ldots, p_n$.",
+      "Consider the number $N = p_1 p_2 \\cdots p_n + 1$. Is $N$ divisible by any $p_i$?",
+      "Show $N$ must have a prime divisor not in the list, contradicting finiteness."
+    ],
+    "solution": {
+      "statements": [
+        "Assume for contradiction that there are finitely many primes: $p_1, p_2, \\ldots, p_n$.",
+        "Let $N = p_1 p_2 \\cdots p_n + 1$.",
+        "For any prime $p_i$ in the list, $N \\div p_i$ leaves remainder 1, so $p_i \\nmid N$.",
+        "Since $N > 1$, $N$ must have a prime divisor $q$ (by fundamental theorem of arithmetic).",
+        "$q$ cannot be any of $p_1, \\ldots, p_n$, so $q$ is a new prime.",
+        "This contradicts the assumption that $p_1, \\ldots, p_n$ are all the primes.",
+        "Therefore, there are infinitely many primes."
+      ],
+      "reasons": [
+        "Assumption for contradiction.",
+        "Construction of new integer.",
+        "Division algorithm: $N = p_i \\cdot (\\text{product of others}) + 1$.",
+        "Every integer $> 1$ has a prime divisor.",
+        "None of the original primes divide $N$.",
+        "Found a prime not in the finite list.",
+        "Conclusion by contradiction."
+      ]
+    }
+  },
+  {
+    "topic": "Trivial Proof",
+    "level": "Easy",
+    "question": "Prove: If $x > 5$, then $x^2 \\geq 0$.",
+    "hints": [
+      "Look at the conclusion: $x^2 \\geq 0$. Is this always true?",
+      "Do you even need the hypothesis $x > 5$?",
+      "A trivial proof shows the conclusion is true regardless of the hypothesis."
+    ],
+    "solution": {
+      "statements": [
+        "For any real number $x$, we have $x^2 \\geq 0$.",
+        "The conclusion $x^2 \\geq 0$ is true for all $x$, including when $x > 5$.",
+        "Therefore, if $x > 5$, then $x^2 \\geq 0$."
+      ],
+      "reasons": [
+        "Squares of real numbers are non-negative.",
+        "Conclusion is universally true.",
+        "Trivial proof: conclusion true regardless of hypothesis."
+      ]
+    }
+  },
+  {
+    "topic": "Trivial Proof",
+    "level": "Medium",
+    "question": "Prove: If $n$ is an integer and $n^2 < 0$, then $n < 100$.",
+    "hints": [
+      "Can $n^2 < 0$ ever be true for any integer $n$?",
+      "What happens when the hypothesis is always false?",
+      "This is actually a vacuous proof, but the conclusion is also trivially true."
+    ],
+    "solution": {
+      "statements": [
+        "Note that for any integer $n$, $n^2 \\geq 0$.",
+        "The hypothesis $n^2 < 0$ is always false.",
+        "Additionally, the conclusion $n < 100$ can be considered (though the hypothesis is vacuous).",
+        "Since a conditional with a false hypothesis is vacuously true, the statement holds."
+      ],
+      "reasons": [
+        "Squares are non-negative.",
+        "Hypothesis cannot be satisfied.",
+        "Observation about conclusion.",
+        "Vacuous truth of conditionals."
+      ]
+    }
+  },
+  {
+    "topic": "Trivial Proof",
+    "level": "Hard",
+    "question": "Prove: For all integers $n$, if $n$ is even and $n$ is odd, then $n$ is prime.",
+    "hints": [
+      "Can $n$ be both even and odd simultaneously?",
+      "What happens when the hypothesis is a contradiction?",
+      "Any conclusion follows from a false hypothesis (vacuous proof)."
+    ],
+    "solution": {
+      "statements": [
+        "Assume $n$ is both even and odd.",
+        "This is impossible: no integer can be both even and odd.",
+        "The hypothesis is always false.",
+        "A conditional statement with a false hypothesis is vacuously true.",
+        "Therefore, if $n$ is even and $n$ is odd, then $n$ is prime (vacuously true)."
+      ],
+      "reasons": [
+        "Hypothesis of the conditional.",
+        "Contradiction in definitions.",
+        "Hypothesis cannot be satisfied.",
+        "Logical principle of vacuous truth.",
+        "Vacuous proof."
+      ]
+    }
+  },
+  {
+    "topic": "Vacuous Proof",
+    "level": "Easy",
+    "question": "Prove: If $x$ is a real number and $x \\neq x$, then $x > 1000$.",
+    "hints": [
+      "Is it ever true that $x \\neq x$?",
+      "What do we know about conditionals with false hypotheses?",
+      "This is a vacuous proof."
+    ],
+    "solution": {
+      "statements": [
+        "The hypothesis is $x \\neq x$.",
+        "By the reflexive property, $x = x$ for all $x$.",
+        "Thus the hypothesis $x \\neq x$ is always false.",
+        "A conditional with a false hypothesis is vacuously true.",
+        "Therefore, if $x \\neq x$, then $x > 1000$ (vacuously true)."
+      ],
+      "reasons": [
+        "Statement of hypothesis.",
+        "Reflexive property of equality.",
+        "Hypothesis is impossible.",
+        "Vacuous truth principle.",
+        "Conclusion of vacuous proof."
+      ]
+    }
+  },
+  {
+    "topic": "Vacuous Proof",
+    "level": "Medium",
+    "question": "Prove: For all positive integers $n$, if $n < 1$, then $n$ is divisible by every prime.",
+    "hints": [
+      "Can a positive integer be less than 1?",
+      "The hypothesis is always false for positive integers.",
+      "Use vacuous truth."
+    ],
+    "solution": {
+      "statements": [
+        "Let $n$ be a positive integer.",
+        "By definition, positive integers satisfy $n \\geq 1$.",
+        "The hypothesis $n < 1$ is false for all positive integers $n$.",
+        "A conditional with a false hypothesis is vacuously true.",
+        "Therefore, if $n < 1$, then $n$ is divisible by every prime (vacuously)."
+      ],
+      "reasons": [
+        "Assumption of domain.",
+        "Definition of positive integer.",
+        "Hypothesis contradicts domain.",
+        "Vacuous truth principle.",
+        "Vacuous proof."
+      ]
+    }
+  },
+  {
+    "topic": "Vacuous Proof",
+    "level": "Hard",
+    "question": "Prove: If there exists an integer $n$ such that $n^2 = -1$, then $0 = 1$.",
+    "hints": [
+      "Can $n^2 = -1$ for any integer $n$?",
+      "The hypothesis involves an existence claim that is false.",
+      "Vacuous proof applies when hypothesis is false."
+    ],
+    "solution": {
+      "statements": [
+        "Consider the hypothesis: there exists an integer $n$ such that $n^2 = -1$.",
+        "For any integer $n$, we have $n^2 \\geq 0$.",
+        "Therefore $n^2 = -1$ is impossible for integer $n$.",
+        "The hypothesis is false.",
+        "A conditional with a false hypothesis is vacuously true.",
+        "Therefore, if there exists an integer $n$ with $n^2 = -1$, then $0 = 1$ (vacuously)."
+      ],
+      "reasons": [
+        "Statement of hypothesis.",
+        "Squares of integers are non-negative.",
+        "Hypothesis contradicts mathematical fact.",
+        "Hypothesis cannot be satisfied.",
+        "Vacuous truth principle.",
+        "Vacuous proof."
+      ]
+    }
+  },
+  {
+    "topic": "Proof by Cases",
+    "level": "Easy",
+    "question": "Prove: For any integer $n$, $n^2 + n$ is even.",
+    "hints": [
+      "Consider two cases: $n$ is even or $n$ is odd.",
+      "For each case, compute $n^2 + n$ and show it's even.",
+      "Use $n = 2k$ for even and $n = 2k + 1$ for odd."
+    ],
+    "solution": {
+      "statements": [
+        "Let $n$ be an integer. Consider two cases.",
+        "Case 1: $n$ is even. Then $n = 2k$ for some $k \\in \\mathbb{Z}$.",
+        "Then $n^2 + n = (2k)^2 + 2k = 4k^2 + 2k = 2(2k^2 + k)$, which is even.",
+        "Case 2: $n$ is odd. Then $n = 2k + 1$ for some $k \\in \\mathbb{Z}$.",
+        "Then $n^2 + n = (2k+1)^2 + (2k+1) = 4k^2 + 4k + 1 + 2k + 1 = 4k^2 + 6k + 2 = 2(2k^2 + 3k + 1)$, which is even.",
+        "In both cases, $n^2 + n$ is even."
+      ],
+      "reasons": [
+        "Setup for proof by cases.",
+        "Definition of even integer.",
+        "Algebraic expansion and factoring.",
+        "Definition of odd integer.",
+        "Algebraic expansion and factoring.",
+        "Conclusion by exhaustive cases."
+      ]
+    }
+  },
+  {
+    "topic": "Proof by Cases",
+    "level": "Medium",
+    "question": "Prove: For any integer $n$, $n^3 - n$ is divisible by 3.",
+    "hints": [
+      "Consider three cases based on $n \\bmod 3$: $n = 3k$, $n = 3k + 1$, or $n = 3k + 2$.",
+      "Compute $n^3 - n$ in each case.",
+      "Show each result is divisible by 3."
+    ],
+    "solution": {
+      "statements": [
+        "Let $n$ be an integer. By division algorithm, $n = 3k$, $n = 3k + 1$, or $n = 3k + 2$ for some $k \\in \\mathbb{Z}$.",
+        "Case 1: $n = 3k$. Then $n^3 - n = (3k)^3 - 3k = 27k^3 - 3k = 3(9k^3 - k)$, divisible by 3.",
+        "Case 2: $n = 3k + 1$. Then $n^3 - n = (3k+1)^3 - (3k+1) = 27k^3 + 27k^2 + 9k + 1 - 3k - 1 = 27k^3 + 27k^2 + 6k = 3(9k^3 + 9k^2 + 2k)$, divisible by 3.",
+        "Case 3: $n = 3k + 2$. Then $n^3 - n = (3k+2)^3 - (3k+2) = 27k^3 + 54k^2 + 36k + 8 - 3k - 2 = 27k^3 + 54k^2 + 33k + 6 = 3(9k^3 + 18k^2 + 11k + 2)$, divisible by 3.",
+        "In all cases, $n^3 - n$ is divisible by 3."
+      ],
+      "reasons": [
+        "Division algorithm gives exhaustive cases.",
+        "Algebraic expansion and factoring.",
+        "Algebraic expansion and factoring.",
+        "Algebraic expansion and factoring.",
+        "Conclusion by exhaustive cases."
+      ]
+    }
+  },
+  {
+    "topic": "Proof by Cases",
+    "level": "Hard",
+    "question": "Prove: For integers $a$ and $b$, $(a-b)^3 + (b-a)^3 = 0$.",
+    "hints": [
+      "Consider cases based on the relationship between $a$ and $b$: $a = b$, $a > b$, or $a < b$.",
+      "Actually, try algebraic simplification first. Let $x = a - b$. What is $b - a$ in terms of $x$?",
+      "Notice $(a-b)^3 + (b-a)^3 = x^3 + (-x)^3$."
+    ],
+    "solution": {
+      "statements": [
+        "Let $x = a - b$. Then $b - a = -x$.",
+        "We have $(a-b)^3 + (b-a)^3 = x^3 + (-x)^3 = x^3 - x^3 = 0$.",
+        "Therefore $(a-b)^3 + (b-a)^3 = 0$ for all integers $a, b$."
+      ],
+      "reasons": [
+        "Substitution.",
+        "Algebraic simplification using $(-x)^3 = -x^3$.",
+        "Direct proof (no cases needed after all!)."
+      ]
+    }
+  },
+  {
+    "topic": "Finding Mistakes in Proofs",
+    "level": "Easy",
+    "question": "Find the mistake: 'Prove $n^2 + n$ is odd for all $n$. Proof: Let $n = 1$. Then $n^2 + n = 2$, which is even. Wait, that's wrong. Let $n = 2$. Then $n^2 + n = 6$, even again. Hmm, let me try $n = 3$: $n^2 + n = 12$, still even. I think the statement is false.'",
+    "hints": [
+      "Is trying specific values a complete proof?",
+      "What proof method would actually prove or disprove this for ALL $n$?",
+      "The approach of testing cases doesn't constitute a proof for all integers."
+    ],
+    "solution": {
+      "statements": [
+        "The mistake is that testing specific values does not prove a universal statement.",
+        "The 'proof' only checks $n = 1, 2, 3$, not all integers $n$.",
+        "A correct approach: prove by cases (even/odd) that $n^2 + n$ is always even.",
+        "The conclusion happens to be correct (statement is false for odd, true that it's even), but the method is invalid for a proof."
+      ],
+      "reasons": [
+        "Examples are not proofs of universal statements.",
+        "Only finite cases checked.",
+        "Proper proof method needed.",
+        "Correct conclusion, incorrect reasoning."
+      ]
+    }
+  },
+  {
+    "topic": "Finding Mistakes in Proofs",
+    "level": "Medium",
+    "question": "Find the mistake: 'Prove: If $n^2$ is even, then $n$ is even. Proof: Assume $n^2$ is even. Then $n^2 = 2k$. Taking square roots: $n = \\sqrt{2k}$. Since $k$ is an integer, $n$ must be even.'",
+    "hints": [
+      "Is $\\sqrt{2k}$ necessarily an integer?",
+      "Does $\\sqrt{2k}$ being defined tell us $n$ is even?",
+      "What's the correct approach? (Hint: contrapositive)"
+    ],
+    "solution": {
+      "statements": [
+        "The mistake is assuming $n = \\sqrt{2k}$ implies $n$ is even.",
+        "$\\sqrt{2k}$ may not even be an integer (e.g., $k=2$ gives $n = 2$, but $k=1$ gives $n = \\sqrt{2}$).",
+        "Also, even if $\\sqrt{2k}$ is an integer, it doesn't directly show it's even.",
+        "Correct approach: Use contrapositive. If $n$ is odd, then $n = 2m+1$, so $n^2 = 4m^2 + 4m + 1$ is odd."
+      ],
+      "reasons": [
+        "Invalid logical step from $n^2 = 2k$ to $n$ is even.",
+        "Square root may not be an integer.",
+        "Even if integer, parity not established.",
+        "Contrapositive provides rigorous proof."
+      ]
+    }
+  },
+  {
+    "topic": "Finding Mistakes in Proofs",
+    "level": "Hard",
+    "question": "Find the mistake: 'Prove: $\\sqrt{2} + \\sqrt{3} = \\sqrt{5}$. Proof: Square both sides: $(\\sqrt{2} + \\sqrt{3})^2 = (\\sqrt{5})^2$, which gives $2 + 2\\sqrt{6} + 3 = 5$, so $5 + 2\\sqrt{6} = 5$. Thus $2\\sqrt{6} = 0$, so $\\sqrt{6} = 0$. This is a contradiction, so the original statement is true.'",
+    "hints": [
+      "When does finding a contradiction prove the original statement?",
+      "Is the logic of 'contradiction implies truth' valid here?",
+      "What does the contradiction actually tell us?"
+    ],
+    "solution": {
+      "statements": [
+        "The mistake is in the logical reasoning at the end.",
+        "The proof correctly derives a contradiction ($\\sqrt{6} = 0$, which is false).",
+        "However, the contradiction shows the ASSUMPTION (that $\\sqrt{2} + \\sqrt{3} = \\sqrt{5}$) is FALSE, not true.",
+        "This is actually a proof by contradiction that the statement is FALSE.",
+        "Correct conclusion: $\\sqrt{2} + \\sqrt{3} \\neq \\sqrt{5}$."
+      ],
+      "reasons": [
+        "Misapplication of proof by contradiction.",
+        "Contradiction was correctly derived.",
+        "Contradiction refutes the assumption.",
+        "Logical error in interpreting the contradiction.",
+        "Correct interpretation of the proof."
+      ]
+    }
+  },
+  {
+    "topic": "WLOG (Without Loss of Generality)",
+    "level": "Easy",
+    "question": "Prove: If $a$ and $b$ are integers and $a + b$ is even, then $a$ and $b$ have the same parity.",
+    "hints": [
+      "Use cases, but note symmetry between $a$ and $b$.",
+      "WLOG, assume $a \\leq b$ (or consider parity cases).",
+      "If $a + b$ is even, then either both even or both odd."
+    ],
+    "solution": {
+      "statements": [
+        "Assume $a + b$ is even. Then $a + b = 2k$ for some $k \\in \\mathbb{Z}$.",
+        "Consider the parity of $a$ and $b$. We have 4 cases, but by symmetry (WLOG), consider $a$ is even or odd.",
+        "Case 1: $a$ is even. Then $a = 2m$ for some $m \\in \\mathbb{Z}$. So $2m + b = 2k$, giving $b = 2(k - m)$, which is even.",
+        "Case 2: $a$ is odd. Then $a = 2m + 1$. So $2m + 1 + b = 2k$, giving $b = 2(k - m) - 1 = 2(k-m-1) + 1$, which is odd.",
+        "In both cases, $a$ and $b$ have the same parity."
+      ],
+      "reasons": [
+        "Definition of even sum.",
+        "Symmetry reduces cases (WLOG).",
+        "Algebraic manipulation, $b$ is even.",
+        "Algebraic manipulation, $b$ is odd.",
+        "Conclusion by cases."
+      ]
+    }
+  },
+  {
+    "topic": "WLOG (Without Loss of Generality)",
+    "level": "Medium",
+    "question": "Prove: For any two distinct real numbers $x$ and $y$, $(x - y)^2 > 0$.",
+    "hints": [
+      "WLOG, assume $x > y$ (by symmetry, $y > x$ gives the same result).",
+      "Then $x - y > 0$.",
+      "Square a positive number."
+    ],
+    "solution": {
+      "statements": [
+        "Let $x$ and $y$ be distinct real numbers.",
+        "WLOG, assume $x > y$ (if $y > x$, we can swap the roles).",
+        "Then $x - y > 0$.",
+        "Since $x - y > 0$, we have $(x - y)^2 > 0$.",
+        "By symmetry, the same holds if $y > x$.",
+        "Therefore $(x - y)^2 > 0$ for distinct $x, y$."
+      ],
+      "reasons": [
+        "Given distinct numbers.",
+        "WLOG by symmetry.",
+        "Definition of $x > y$.",
+        "Square of positive number is positive.",
+        "Symmetric argument applies.",
+        "Conclusion."
+      ]
+    }
+  },
+  {
+    "topic": "WLOG (Without Loss of Generality)",
+    "level": "Hard",
+    "question": "Prove: If $a$, $b$, $c$ are positive integers with $a + b + c = 12$ and $a \\leq b \\leq c$, then $c \\geq 4$.",
+    "hints": [
+      "WLOG is already applied: $a \\leq b \\leq c$.",
+      "Use $a + b + c = 12$ and $a \\leq b \\leq c$ to bound $c$.",
+      "Since $a \\geq 1$, $b \\geq 1$, and $a + b \\leq 2c$, derive inequality."
+    ],
+    "solution": {
+      "statements": [
+        "Given $a, b, c$ are positive integers with $a + b + c = 12$ and $a \\leq b \\leq c$.",
+        "Since $a \\leq b \\leq c$ and all are positive integers, $a \\geq 1$ and $b \\geq 1$.",
+        "We have $a + b + c = 12$, so $a + b = 12 - c$.",
+        "Since $a \\leq c$ and $b \\leq c$, we have $a + b \\leq 2c$.",
+        "Thus $12 - c \\leq 2c$, giving $12 \\leq 3c$, so $c \\geq 4$."
+      ],
+      "reasons": [
+        "Given conditions (WLOG ordering assumed).",
+        "Positive integers are at least 1.",
+        "Algebraic rearrangement.",
+        "Applying $a \\leq c$ and $b \\leq c$.",
+        "Solving inequality for $c$."
+      ]
+    }
+  },
+  {
+    "topic": "Proof Assumptions and Premises",
+    "level": "Easy",
+    "question": "What can you assume when proving: 'If $n$ is even, then $n^2$ is divisible by 4'?",
+    "hints": [
+      "In a conditional proof, you assume the hypothesis.",
+      "The hypothesis here is '$n$ is even'.",
+      "You must show the conclusion: '$n^2$ is divisible by 4'."
+    ],
+    "solution": {
+      "statements": [
+        "In a direct proof of a conditional 'If P then Q', we assume P (the hypothesis) is true.",
+        "Here, the hypothesis is '$n$ is even'.",
+        "We can assume $n$ is even, i.e., $n = 2k$ for some integer $k$.",
+        "Our goal is to show the conclusion: $n^2$ is divisible by 4.",
+        "We compute $n^2 = (2k)^2 = 4k^2 = 4(k^2)$, which is divisible by 4."
+      ],
+      "reasons": [
+        "Structure of conditional proof.",
+        "Identifying the hypothesis.",
+        "Assumption for proof.",
+        "Identifying the conclusion to prove.",
+        "Direct proof showing conclusion."
+      ]
+    }
+  },
+  {
+    "topic": "Proof Assumptions and Premises",
+    "level": "Medium",
+    "question": "What can you assume in a proof by contradiction of: '$\\sqrt{3}$ is irrational'?",
+    "hints": [
+      "In proof by contradiction, assume the negation of what you want to prove.",
+      "The negation of '$\\sqrt{3}$ is irrational' is '$\\sqrt{3}$ is rational'.",
+      "Assume $\\sqrt{3} = a/b$ for some integers $a, b$ with $b \\neq 0$ and $\\gcd(a,b) = 1$."
+    ],
+    "solution": {
+      "statements": [
+        "In proof by contradiction, we assume the negation of the statement to be proved.",
+        "We want to prove '$\\sqrt{3}$ is irrational', so we assume '$\\sqrt{3}$ is rational'.",
+        "Thus we assume $\\sqrt{3} = a/b$ where $a, b \\in \\mathbb{Z}$, $b \\neq 0$, $\\gcd(a,b) = 1$.",
+        "From this assumption, we derive $3 = a^2/b^2$, so $a^2 = 3b^2$.",
+        "This implies $a^2$ is divisible by 3, so $a$ is divisible by 3. Let $a = 3k$.",
+        "Then $9k^2 = 3b^2$, so $b^2 = 3k^2$, implying $b$ is divisible by 3.",
+        "Both $a$ and $b$ divisible by 3 contradicts $\\gcd(a,b) = 1$.",
+        "Therefore $\\sqrt{3}$ is irrational."
+      ],
+      "reasons": [
+        "Method of proof by contradiction.",
+        "Negation of the claim.",
+        "Assumption for contradiction (rational in lowest terms).",
+        "Algebraic manipulation.",
+        "If $a^2$ divisible by prime $p$, then $a$ divisible by $p$.",
+        "Substitution and algebra.",
+        "Contradiction reached.",
+        "Conclusion by contradiction."
+      ]
+    }
+  },
+  {
+    "topic": "Proof Assumptions and Premises",
+    "level": "Hard",
+    "question": "What can you assume when proving: 'If $x$ is a real number, then $x^2 \\geq 0$ or $x < 0$'?",
+    "hints": [
+      "The hypothesis is '$x$ is a real number'.",
+      "The conclusion is a disjunction (OR): '$x^2 \\geq 0$ or $x < 0$'.",
+      "Actually, $x^2 \\geq 0$ is always true for real $x$, making the disjunction always true."
+    ],
+    "solution": {
+      "statements": [
+        "In proving 'If P then Q', we assume P (the hypothesis).",
+        "Here, we assume $x$ is a real number.",
+        "The conclusion is '$x^2 \\geq 0$ or $x < 0$'.",
+        "For any real number $x$, we have $x^2 \\geq 0$ (squares are non-negative).",
+        "Since the first part of the disjunction is true, the entire disjunction '$x^2 \\geq 0$ or $x < 0$' is true.",
+        "Therefore, if $x$ is a real number, then $x^2 \\geq 0$ or $x < 0$."
+      ],
+      "reasons": [
+        "Structure of conditional proof.",
+        "Assumption of hypothesis.",
+        "Identifying the conclusion (a disjunction).",
+        "Mathematical fact about real numbers.",
+        "Disjunction is true if either part is true.",
+        "Conclusion (trivial proof)."
+      ]
+    }
+  }
+]

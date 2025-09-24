@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proof Practice</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      startup: {
+        ready: () => {
+          MathJax.startup.defaultReady();
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    .topic-section { margin: 1.5rem 0; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; }
+    .topic-header { background: #f5f5f5; padding: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    .topic-header:hover { background: #e9e9e9; }
+    .topic-title { font-weight: bold; color: #333; font-size: 1.1rem; }
+    .topic-arrow { transition: transform 0.3s; }
+    .topic-arrow.open { transform: rotate(90deg); }
+    .topic-content { display: none; padding: 0.5rem; }
+    .topic-content.open { display: block; }
+    .question { border: 1px solid #ddd; padding: 1.5rem; margin: 1rem; border-radius: 4px; background: #f9f9f9; transition: background-color 0.3s, border-color 0.3s; }
+    .question.correct { background: #d4edda; border-color: #28a745; }
+    .question.incorrect { background: #f8d7da; border-color: #dc3545; }
+    .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .checkbox-group { display: flex; gap: 1rem; align-items: center; }
+    .checkbox-label { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; font-size: 0.9rem; }
+    .checkbox-label input[type="checkbox"] { cursor: pointer; }
+    .correct-check { color: #155724; }
+    .incorrect-check { color: #721c24; }
+    .level { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 3px; font-size: 0.85rem; margin-left: 0.5rem; }
+    .easy { background: #d4edda; color: #155724; }
+    .medium { background: #fff3cd; color: #856404; }
+    .hard { background: #f8d7da; color: #721c24; }
+    button { background: #007bff; color: white; border: none; padding: 0.4rem 1rem; margin: 0.3rem 0.3rem 0.3rem 0; border-radius: 4px; cursor: pointer; font-size: 0.9rem; }
+    button:hover { background: #0056b3; }
+    .hint { background: #e7f3ff; border-left: 3px solid #007bff; padding: 0.8rem; margin: 0.5rem 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #ccc; padding: 0.6rem; text-align: left; }
+    th { background: #f0f0f0; font-weight: 600; }
+    h1 { color: #333; }
+  </style>
+</head>
+<body>
+  <h1>Intro to Proofs Practice</h1>
+  <div id="questions"></div>
+
+  <script>
+    const state = {};
+
+    fetch('questions.json')
+      .then(r => r.json())
+      .then(data => {
+        const topicMap = {};
+        data.forEach((q, i) => {
+          if (!topicMap[q.topic]) topicMap[q.topic] = [];
+          topicMap[q.topic].push({ ...q, index: i });
+        });
+
+        const container = document.getElementById('questions');
+        Object.entries(topicMap).forEach(([topic, questions]) => {
+          const section = document.createElement('div');
+          section.className = 'topic-section';
+
+          const header = document.createElement('div');
+          header.className = 'topic-header';
+          header.innerHTML = `
+            <span class="topic-title">${topic}</span>
+            <span class="topic-arrow">▶</span>
+          `;
+          header.onclick = () => toggleTopic(topic);
+
+          const content = document.createElement('div');
+          content.className = 'topic-content';
+          content.id = `topic-${topic.replace(/\s+/g, '-')}`;
+
+          questions.forEach(q => {
+            const div = document.createElement('div');
+            div.className = 'question';
+            div.id = `question-${q.index}`;
+            div.innerHTML = `
+              <div class="question-header">
+                <div>
+                  <span class="level ${q.level.toLowerCase()}">${q.level}</span>
+                </div>
+                <div class="checkbox-group">
+                  <label class="checkbox-label correct-check">
+                    <input type="checkbox" onchange="saveProgress(${q.index}, 'correct', this.checked)"> Correct
+                  </label>
+                  <label class="checkbox-label incorrect-check">
+                    <input type="checkbox" onchange="saveProgress(${q.index}, 'incorrect', this.checked)"> Incorrect
+                  </label>
+                </div>
+              </div>
+              <p>${q.question}</p>
+              <div>
+                ${q.hints.map((_, hi) => `<button onclick="showHint(${q.index}, ${hi})">Hint ${hi + 1}</button>`).join('')}
+                <button onclick="toggleSolution(${q.index})">Solution</button>
+              </div>
+              <div id="hints-${q.index}"></div>
+              <div id="solution-${q.index}" style="display:none;">
+                <table>
+                  <tr><th>Step</th><th>Statement</th><th>Reason</th></tr>
+                  ${q.solution.statements.map((s, si) => `
+                    <tr><td>${si + 1}</td><td>${s}</td><td>${q.solution.reasons[si]}</td></tr>
+                  `).join('')}
+                </table>
+              </div>
+            `;
+            content.appendChild(div);
+          });
+
+          section.appendChild(header);
+          section.appendChild(content);
+          container.appendChild(section);
+        });
+
+        loadProgress();
+        if (typeof MathJax !== 'undefined') {
+          MathJax.typesetPromise();
+        }
+      });
+
+    function toggleTopic(topic) {
+      const id = `topic-${topic.replace(/\s+/g, '-')}`;
+      const content = document.getElementById(id);
+      const header = content.previousElementSibling;
+      const arrow = header.querySelector('.topic-arrow');
+
+      content.classList.toggle('open');
+      arrow.classList.toggle('open');
+
+      if (content.classList.contains('open') && typeof MathJax !== 'undefined') {
+        MathJax.typesetPromise([content]);
+      }
+    }
+
+    function showHint(qi, hi) {
+      if (!state[qi]) state[qi] = { hints: 0 };
+      if (state[qi].hints < hi + 1) state[qi].hints = hi + 1;
+      const container = document.getElementById(`hints-${qi}`);
+      fetch('questions.json')
+        .then(r => r.json())
+        .then(data => {
+          container.innerHTML = data[qi].hints.slice(0, state[qi].hints)
+            .map((h, i) => `<div class="hint"><b>Hint ${i + 1}:</b> ${h}</div>`).join('');
+          if (typeof MathJax !== 'undefined') {
+            MathJax.typesetPromise([container]);
+          }
+        });
+    }
+
+    function toggleSolution(qi) {
+      const sol = document.getElementById(`solution-${qi}`);
+      if (sol.style.display === 'none') {
+        sol.style.display = 'block';
+        if (typeof MathJax !== 'undefined') {
+          MathJax.typesetPromise([sol]);
+        }
+      } else {
+        sol.style.display = 'none';
+      }
+    }
+
+    function saveProgress(qi, type, checked) {
+      const progress = JSON.parse(localStorage.getItem('proofProgress') || '{}');
+      if (!progress[qi]) progress[qi] = {};
+      progress[qi][type] = checked;
+      if (type === 'correct' && checked) progress[qi].incorrect = false;
+      if (type === 'incorrect' && checked) progress[qi].correct = false;
+      localStorage.setItem('proofProgress', JSON.stringify(progress));
+      loadProgress();
+    }
+
+    function loadProgress() {
+      const progress = JSON.parse(localStorage.getItem('proofProgress') || '{}');
+      Object.entries(progress).forEach(([qi, data]) => {
+        const question = document.getElementById(`question-${qi}`);
+        if (question) {
+          const correctBox = question.querySelector('input[onchange*="correct"]');
+          const incorrectBox = question.querySelector('input[onchange*="incorrect"]');
+          if (correctBox) correctBox.checked = data.correct || false;
+          if (incorrectBox) incorrectBox.checked = data.incorrect || false;
+
+          question.classList.remove('correct', 'incorrect');
+          if (data.correct) question.classList.add('correct');
+          if (data.incorrect) question.classList.add('incorrect');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
